@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine's, Babi 💘</title>
+
+  <!-- Google Font: Dancing Script -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Background: soft gradient for a romantic vibe */
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe3e3, #fff0d4);
+      font-family: 'Dancing Script', cursive;
+      overflow: hidden;
+    }
+
+    .box {
+      text-align: center;
+      position: relative;
+      z-index: 5;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hide {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    button:active {
+      transform: scale(0.92);
+    }
+
+    #yes {
+      background: red;
+      color: white;
+      box-shadow: 0 6px 20px rgba(255,0,0,0.4);
+    }
+
+    #no {
+      background: white;
+      position: absolute;
+      transition: left 0.5s ease, top 0.5s ease;
+    }
+
+    /* 💛 Hearts */
+    .heart {
+      position: fixed;
+      top: -20px;
+      font-size: 28px;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Final message */
+    .final {
+      position: fixed;
+      text-align: center;
+      font-size: 3rem;
+      color: #ffcc00;
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+      z-index: 10;
+      font-family: 'Dancing Script', cursive;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box" id="box">
+    <h1 id="question">Will you be my Valentine, Babi ko? 💕</h1>
+    <button id="yes">👉 Yes 💖 👈</button>
+    <button id="no">No 😒</button>
+  </div>
+
+  <script>
+    const box = document.getElementById("box");
+    const question = document.getElementById("question");
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesClicks = 0;
+    let noClicks = 0;
+
+    function changeText(text) {
+      question.classList.add("fade");
+      setTimeout(() => {
+        question.innerHTML = text;
+        question.classList.remove("fade");
+      }, 400);
+    }
+
+    noBtn.onclick = () => {
+      noClicks++;
+
+      if (noClicks === 3) {
+        changeText("Just be my Valentine already 😭❤️");
+        return;
+      }
+
+      const x = Math.random() * (window.innerWidth - 140);
+      const y = Math.random() * (window.innerHeight - 80);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    };
+
+    yesBtn.onclick = () => {
+      yesClicks++;
+
+      if (yesClicks === 1) {
+        changeText("You sure? 😏💘");
+        yesBtn.innerText = "YES, I’m sure 💕";
+        noBtn.style.opacity = "0";
+        setTimeout(() => noBtn.style.display = "none", 400);
+      } 
+      else {
+        launchHearts();
+        box.classList.add("hide");
+
+        const final = document.createElement("div");
+        final.className = "final";
+        final.innerHTML = "💛🥰<br>I'll take care of you,<br>forever.";
+        document.body.appendChild(final);
+      }
+    };
+
+    function launchHearts() {
+      for (let i = 0; i < 60; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💛";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+    }
+  </script>
+</body>
+</html>
